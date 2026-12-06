@@ -113,9 +113,10 @@ const PHOTOS = {
   check:  { src:"images/4-gecti-mi.jpg" },
   passed: { src:"images/5-aferin.jpg" },
   smoked: { src:"images/6-tamam-ic.jpg",      pos:"40% 40%" },
-  angry:  { src:"images/7-sinirli.jpg",       pos:"58% 40%" },   // günlük sınır aşılınca ana sayfada
+  angry:  { src:"images/7-sinirli.jpg",       pos:"58% 40%" },
+  birthday:{ src:"images/8-dogum-gunu.jpg",    pos:"50% 20%" },  // doğum gününde ana sayfada   // günlük sınır aşılınca ana sayfada
 };
-const CATS = { home:"😺", ask:"😿", wait:"😸", check:"🐱", passed:"😻", smoked:"😽", angry:"😾" };
+const CATS = { home:"😺", ask:"😿", wait:"😸", check:"🐱", passed:"😻", smoked:"😽", angry:"😾", birthday:"🎂" };
 const GUNLUK_SINIR = 10;         // bugün bundan fazla içilince ana sayfadaki kedi sinirlenir
 
 const BORC_TL = 1;               // her sigara için borç (TL)
@@ -152,12 +153,13 @@ const DOGUM_GUNU = { ay: 12, gun: 7 };
 const isBirthday = () => { const d = new Date(); return d.getMonth() + 1 === DOGUM_GUNU.ay && d.getDate() === DOGUM_GUNU.gun; };
 const homeText = () => isBirthday() ? "İyi ki doğdun anneciğim 🎂" : "Merhaba anneciğim";
 $("home-msg").textContent = homeText();
+if (isBirthday()) fillCat(document.querySelector('[data-cat="home"]'), "birthday");
 let homeMood = "home";
 function setHomeMood(today){
   const mood = today > GUNLUK_SINIR && !isBirthday() ? "angry" : "home";
   if (mood === homeMood) return;
   homeMood = mood;
-  fillCat(document.querySelector('[data-cat="home"]'), mood);
+  fillCat(document.querySelector('[data-cat="home"]'), mood === "home" && isBirthday() ? "birthday" : mood);
   $("home-msg").textContent = mood === "angry" ? "Yeter artık anne, abartma! 😾" : homeText();
 }
 
