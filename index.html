@@ -147,13 +147,18 @@ function fillCat(el, k){
 }
 document.querySelectorAll("[data-cat]").forEach(el => fillCat(el, el.dataset.cat));
 // Ana sayfa: bugün sınır aşılınca sinirli kedi
+// Doğum günü: 7 Aralık'ta karşılama yazısı değişir, o gün kedi sinirlenmez
+const DOGUM_GUNU = { ay: 12, gun: 7 };
+const isBirthday = () => { const d = new Date(); return d.getMonth() + 1 === DOGUM_GUNU.ay && d.getDate() === DOGUM_GUNU.gun; };
+const homeText = () => isBirthday() ? "İyi ki doğdun anneciğim 🎂" : "Merhaba anneciğim";
+$("home-msg").textContent = homeText();
 let homeMood = "home";
 function setHomeMood(today){
-  const mood = today > GUNLUK_SINIR ? "angry" : "home";
+  const mood = today > GUNLUK_SINIR && !isBirthday() ? "angry" : "home";
   if (mood === homeMood) return;
   homeMood = mood;
   fillCat(document.querySelector('[data-cat="home"]'), mood);
-  $("home-msg").textContent = mood === "angry" ? "Yeter artık anne, abartma! 😾" : "Merhaba anneciğim";
+  $("home-msg").textContent = mood === "angry" ? "Yeter artık anne, abartma! 😾" : homeText();
 }
 
 // ---------- kayıt ----------
